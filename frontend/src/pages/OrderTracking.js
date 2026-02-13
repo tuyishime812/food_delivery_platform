@@ -5,6 +5,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { orderAPI } from '../services/api';
+import { formatCurrency } from '../utils/currency';
 
 const OrderTracking = () => {
   const { orderId } = useParams();
@@ -147,7 +148,7 @@ const OrderTracking = () => {
               
               <div className="bg-gray-50 rounded-xl p-4">
                 <h3 className="font-semibold text-gray-900 mb-2">Total Amount</h3>
-                <p className="text-gray-700 font-semibold">${order.final_amount.toFixed(2)}</p>
+                <p className="text-gray-700 font-semibold">{formatCurrency(order.final_amount)}</p>
               </div>
             </div>
           </div>
@@ -159,15 +160,15 @@ const OrderTracking = () => {
               {/* In a real app, we would fetch order items separately */}
               <div className="flex justify-between items-center py-2 border-b border-gray-100">
                 <span className="text-gray-700">Sample Item (1x)</span>
-                <span className="font-medium">$12.99</span>
+                <span className="font-medium">{formatCurrency(12.99)}</span>
               </div>
               <div className="flex justify-between items-center py-2 border-b border-gray-100">
                 <span className="text-gray-700">Sample Item 2 (2x)</span>
-                <span className="font-medium">$18.98</span>
+                <span className="font-medium">{formatCurrency(18.98)}</span>
               </div>
               <div className="flex justify-between items-center py-2">
                 <span className="text-gray-700 font-medium">Total</span>
-                <span className="font-bold text-lg text-orange-500">${order.final_amount.toFixed(2)}</span>
+                <span className="font-bold text-lg text-orange-500">{formatCurrency(order.final_amount)}</span>
               </div>
             </div>
           </div>

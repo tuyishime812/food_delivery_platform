@@ -3,6 +3,7 @@
  * Automatically updated for the current year.
  */
 import React, { useState } from 'react';
+import { formatCurrency } from '../utils/currency';
 
 const PaymentForm = ({ amount, onSubmit, onCancel }) => {
   const [paymentDetails, setPaymentDetails] = useState({
@@ -42,7 +43,7 @@ const PaymentForm = ({ amount, onSubmit, onCancel }) => {
           </div>
 
           <div className="mb-6">
-            <p className="text-2xl font-bold text-gray-900">Total: ${amount.toFixed(2)}</p>
+            <p className="text-2xl font-bold text-gray-900">Total: {formatCurrency(amount)}</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">

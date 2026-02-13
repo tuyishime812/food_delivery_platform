@@ -5,6 +5,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { fetchOrders, updateOrderStatus } from '../services/api';
+import { formatCurrency } from '../utils/currency';
 import { 
   ChartBarIcon, 
   ShoppingBagIcon, 
@@ -183,7 +184,7 @@ const AdminDashboard = () => {
             </div>
             <div className="ml-4">
               <p className="text-sm font-medium text-gray-600">Revenue</p>
-              <p className="text-2xl font-bold text-gray-900">${stats.revenue.toFixed(2)}</p>
+              <p className="text-2xl font-bold text-gray-900">{formatCurrency(stats.revenue)}</p>
             </div>
           </div>
         </div>
@@ -213,7 +214,7 @@ const AdminDashboard = () => {
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#{order.id.substring(0, 8)}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{order.user_id}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{order.restaurant_id}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${order.final_amount.toFixed(2)}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{formatCurrency(order.final_amount)}</td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <StatusBadge status={order.status} />
                   </td>
@@ -272,7 +273,7 @@ const AdminDashboard = () => {
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#{order.id.substring(0, 8)}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{order.user_id}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{order.restaurant_id}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${order.final_amount.toFixed(2)}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{formatCurrency(order.final_amount)}</td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <StatusBadge status={order.status} />
                   </td>
@@ -448,19 +449,19 @@ const AdminDashboard = () => {
           <div className="space-y-4">
             <div className="flex justify-between">
               <span className="text-sm text-gray-600">Today</span>
-              <span className="text-sm font-medium text-gray-900">$1,234.00</span>
+              <span className="text-sm font-medium text-gray-900">{formatCurrency(1234.00)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-sm text-gray-600">This Week</span>
-              <span className="text-sm font-medium text-gray-900">$8,956.00</span>
+              <span className="text-sm font-medium text-gray-900">{formatCurrency(8956.00)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-sm text-gray-600">This Month</span>
-              <span className="text-sm font-medium text-gray-900">$32,450.00</span>
+              <span className="text-sm font-medium text-gray-900">{formatCurrency(32450.00)}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-sm text-gray-600">This Year</span>
-              <span className="text-sm font-medium text-gray-900">$245,670.00</span>
+              <span className="text-sm font-medium text-gray-900">{formatCurrency(245670.00)}</span>
             </div>
           </div>
         </div>
@@ -483,7 +484,7 @@ const AdminDashboard = () => {
                 <tr key={item}>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Restaurant {item}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">124</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">$2,450.00</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{formatCurrency(2450.00)}</td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">4.7 ★</td>
                 </tr>
               ))}

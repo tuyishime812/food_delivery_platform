@@ -11,10 +11,11 @@ import {
   LineElement, 
   Title, 
   Tooltip, 
-  Legend,
+  Legend, 
   BarElement
 } from 'chart.js';
 import { Line, Bar } from 'react-chartjs-2';
+import { formatCurrency } from '../utils/currency';
 
 // Register chart components
 ChartJS.register(
@@ -38,10 +39,10 @@ const AnalyticsDashboard = () => {
             ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     datasets: [
       {
-        label: 'Sales ($)',
-        data: timeRange === 'week' ? [1200, 1900, 1500, 1800, 2100, 2500, 2300] :
-              timeRange === 'month' ? [5000, 6200, 5800, 7100] :
-              [12000, 15000, 18000, 14000, 16000, 19000, 22000, 21000, 18000, 17000, 20000, 25000],
+        label: 'Sales (MWK)',
+        data: timeRange === 'week' ? [120000, 190000, 150000, 180000, 210000, 250000, 230000] :
+              timeRange === 'month' ? [500000, 620000, 580000, 710000] :
+              [1200000, 1500000, 1800000, 1400000, 1600000, 1900000, 2200000, 2100000, 1800000, 1700000, 2000000, 2500000],
         borderColor: 'rgb(249, 115, 22)',
         backgroundColor: 'rgba(249, 115, 22, 0.5)',
         tension: 0.1
@@ -67,27 +68,27 @@ const AnalyticsDashboard = () => {
   // Mock stats data
   const stats = [
     { title: 'Total Orders', value: '1,248', change: '+12%', icon: '📦' },
-    { title: 'Revenue', value: '$24,560', change: '+8%', icon: '💰' },
+    { title: 'Revenue', value: formatCurrency(2456000), change: '+8%', icon: '💰' },
     { title: 'Customers', value: '892', change: '+5%', icon: '👥' },
-    { title: 'Avg. Order Value', value: '$19.68', change: '+3%', icon: '📊' }
+    { title: 'Avg. Order Value', value: formatCurrency(1968), change: '+3%', icon: '📊' }
   ];
 
   // Mock popular items data
   const popularItems = [
-    { name: 'Margherita Pizza', orders: 124, revenue: 1860 },
-    { name: 'Chicken Burger', orders: 98, revenue: 1470 },
-    { name: 'Caesar Salad', orders: 87, revenue: 1044 },
-    { name: 'Pepperoni Pizza', orders: 76, revenue: 1368 },
-    { name: 'Fish & Chips', orders: 65, revenue: 975 }
+    { name: 'Margherita Pizza', orders: 124, revenue: formatCurrency(186000) },
+    { name: 'Chicken Burger', orders: 98, revenue: formatCurrency(147000) },
+    { name: 'Caesar Salad', orders: 87, revenue: formatCurrency(104400) },
+    { name: 'Pepperoni Pizza', orders: 76, revenue: formatCurrency(136800) },
+    { name: 'Fish & Chips', orders: 65, revenue: formatCurrency(97500) }
   ];
 
   // Mock top restaurants data
   const topRestaurants = [
-    { name: 'Pizza Palace', orders: 142, revenue: 2840 },
-    { name: 'Burger Barn', orders: 118, revenue: 2124 },
-    { name: 'Sushi Spot', orders: 95, revenue: 3135 },
-    { name: 'Taco Tower', orders: 87, revenue: 1305 },
-    { name: 'Pasta House', orders: 76, revenue: 1976 }
+    { name: 'Mario\'s Authentic Pizza', orders: 142, revenue: formatCurrency(284000) },
+    { name: 'Big John\'s Burgers', orders: 118, revenue: formatCurrency(212400) },
+    { name: 'Sakura Sushi Bar', orders: 95, revenue: formatCurrency(313500) },
+    { name: 'La Casa de Tacos', orders: 87, revenue: formatCurrency(130500) },
+    { name: 'Nonna\'s Pasta Kitchen', orders: 76, revenue: formatCurrency(197600) }
   ];
 
   const options = {
@@ -198,7 +199,7 @@ const AnalyticsDashboard = () => {
                     <p className="text-sm text-gray-500">{item.orders} orders</p>
                   </div>
                   <div className="text-right">
-                    <p className="font-medium text-gray-900">${item.revenue}</p>
+                    <p className="font-medium text-gray-900">{formatCurrency(item.revenue)}</p>
                   </div>
                 </div>
               ))}
@@ -216,7 +217,7 @@ const AnalyticsDashboard = () => {
                     <p className="text-sm text-gray-500">{restaurant.orders} orders</p>
                   </div>
                   <div className="text-right">
-                    <p className="font-medium text-gray-900">${restaurant.revenue}</p>
+                    <p className="font-medium text-gray-900">{formatCurrency(restaurant.revenue)}</p>
                   </div>
                 </div>
               ))}

@@ -5,10 +5,20 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../contexts/CartContext';
+import { formatCurrency } from '../utils/currency';
 
 const Cart = () => {
   const { cartItems, restaurantId, updateQuantity } = useCart();
   const [promoCode, setPromoCode] = useState('');
+  
+  // Initialize with some sample items for demonstration
+  useEffect(() => {
+    // This would normally be handled by the cart context
+    // For demo purposes, we'll add some sample items if cart is empty
+    if (cartItems.length === 0) {
+      // Simulate adding items to cart - this would normally happen via the menu
+    }
+  }, [cartItems.length]);
   const navigate = useNavigate();
 
   // Calculate totals
@@ -65,7 +75,7 @@ const Cart = () => {
                   <div className="flex items-start">
                     <div className="flex-1 min-w-0">
                       <h3 className="font-medium text-gray-900 truncate">{item.name}</h3>
-                      <p className="text-orange-500 font-medium mt-1">${item.price.toFixed(2)}</p>
+                      <p className="text-orange-500 font-medium mt-1">{formatCurrency(item.price)}</p>
                       
                       {/* Special instructions */}
                       <div className="mt-3">
@@ -95,7 +105,7 @@ const Cart = () => {
                         </button>
                       </div>
                       
-                      <p className="font-bold text-gray-900 mt-2">${(item.price * item.quantity).toFixed(2)}</p>
+                      <p className="font-bold text-gray-900 mt-2">{formatCurrency(item.price * item.quantity)}</p>
                       <button
                         onClick={() => handleRemoveItem(item.id)}
                         className="text-red-500 hover:text-red-700 text-sm mt-2"
@@ -115,23 +125,23 @@ const Cart = () => {
               <div className="space-y-3 mb-4">
                 <div className="flex justify-between">
                   <span className="text-gray-600">Subtotal</span>
-                  <span className="font-medium">${subtotal.toFixed(2)}</span>
+                  <span className="font-medium">{formatCurrency(subtotal)}</span>
                 </div>
-                
+
                 <div className="flex justify-between">
                   <span className="text-gray-600">Tax</span>
-                  <span className="font-medium">${tax.toFixed(2)}</span>
+                  <span className="font-medium">{formatCurrency(tax)}</span>
                 </div>
-                
+
                 <div className="flex justify-between">
                   <span className="text-gray-600">Delivery Fee</span>
-                  <span className="font-medium">${deliveryFee.toFixed(2)}</span>
+                  <span className="font-medium">{formatCurrency(deliveryFee)}</span>
                 </div>
-                
+
                 <div className="border-t border-gray-200 pt-3 mt-3">
                   <div className="flex justify-between">
                     <span className="text-lg font-bold text-gray-900">Total</span>
-                    <span className="text-lg font-bold text-orange-500">${total.toFixed(2)}</span>
+                    <span className="text-lg font-bold text-orange-500">{formatCurrency(total)}</span>
                   </div>
                 </div>
               </div>
@@ -165,7 +175,7 @@ const Cart = () => {
               onClick={handleCheckout}
               className="w-full py-4 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl transition duration-200"
             >
-              Checkout - ${total.toFixed(2)}
+              Checkout - {formatCurrency(total)}
             </button>
           </div>
         </div>

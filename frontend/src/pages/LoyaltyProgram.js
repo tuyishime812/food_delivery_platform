@@ -3,6 +3,7 @@
  * Automatically updated for the current year.
  */
 import React from 'react';
+import { formatCurrency } from '../utils/currency';
 
 const LoyaltyProgram = () => {
   const userPoints = 1250;
@@ -78,7 +79,7 @@ const LoyaltyProgram = () => {
                 <span className="text-2xl">🛒</span>
               </div>
               <h3 className="font-bold text-gray-900 mb-2">Earn Points</h3>
-              <p className="text-gray-600 text-sm">Get 1 point for every $1 spent</p>
+              <p className="text-gray-600 text-sm">Get 1 point for every {formatCurrency(1)} spent</p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">

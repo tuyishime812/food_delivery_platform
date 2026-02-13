@@ -3,6 +3,7 @@
  * Automatically updated for the current year.
  */
 import React, { useState } from 'react';
+import { formatCurrency } from '../utils/currency';
 
 const DeliveryDashboard = () => {
   const [activeTab, setActiveTab] = useState('pending');
@@ -14,7 +15,7 @@ const DeliveryDashboard = () => {
         restaurant: 'Pizza Palace',
         address: '123 Main St, Apt 4B',
         items: ['Margherita Pizza x1', 'Garlic Bread x2'],
-        total: 24.99,
+        total: 24990,
         distance: '1.2 miles',
         estimatedTime: '25 mins'
       },
@@ -24,7 +25,7 @@ const DeliveryDashboard = () => {
         restaurant: 'Burger Barn',
         address: '456 Oak Ave',
         items: ['Classic Burger x1', 'Fries x1', 'Shake x1'],
-        total: 18.50,
+        total: 18500,
         distance: '0.8 miles',
         estimatedTime: '18 mins'
       }
@@ -36,7 +37,7 @@ const DeliveryDashboard = () => {
         restaurant: 'Sushi Spot',
         address: '789 Pine Rd',
         items: ['California Roll x2', 'Miso Soup x1'],
-        total: 32.75,
+        total: 32750,
         distance: '2.1 miles',
         estimatedTime: '35 mins',
         status: 'On the way'
@@ -49,7 +50,7 @@ const DeliveryDashboard = () => {
         restaurant: 'Taco Tower',
         address: '321 Elm St',
         items: ['Beef Tacos x3', 'Guac x1'],
-        total: 15.25,
+        total: 15250,
         distance: '1.5 miles',
         estimatedTime: '30 mins',
         completedAt: '2 hours ago'
@@ -70,7 +71,7 @@ const DeliveryDashboard = () => {
           <p className="text-gray-600 text-sm">{order.customer}</p>
         </div>
         <div className="text-right">
-          <p className="font-bold text-gray-900">${order.total.toFixed(2)}</p>
+          <p className="font-bold text-gray-900">{formatCurrency(order.total)}</p>
           <p className="text-gray-500 text-xs">{order.distance}</p>
         </div>
       </div>

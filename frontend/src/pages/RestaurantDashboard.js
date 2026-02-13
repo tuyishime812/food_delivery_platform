@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { restaurantAPI, orderAPI } from '../services/api';
+import { formatCurrency } from '../utils/currency';
 
 const RestaurantDashboard = () => {
   const { user } = useAuth();
@@ -65,7 +66,7 @@ const RestaurantDashboard = () => {
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
         <div className="bg-white rounded-xl shadow-md p-6">
           <h3 className="text-lg font-semibold text-gray-700 mb-2">Total Revenue</h3>
-          <p className="text-3xl font-bold text-green-600">${totalRevenue.toFixed(2)}</p>
+          <p className="text-3xl font-bold text-green-600">{formatCurrency(totalRevenue)}</p>
         </div>
         
         <div className="bg-white rounded-xl shadow-md p-6">
@@ -139,7 +140,7 @@ const RestaurantDashboard = () => {
                         <p className="text-sm text-gray-500">Customer: {order.user_id.substring(0, 8)}...</p>
                       </div>
                       <div className="text-right">
-                        <p className="font-medium">${order.final_amount.toFixed(2)}</p>
+                        <p className="font-medium">{formatCurrency(order.final_amount)}</p>
                         <p className={`text-xs ${
                           order.status === 'delivered' ? 'text-green-600' : 
                           order.status === 'pending' ? 'text-yellow-600' : 
@@ -260,7 +261,7 @@ const RestaurantDashboard = () => {
                       <p className="text-gray-600">Date: {new Date(order.created_at).toLocaleDateString()}</p>
                     </div>
                     <div className="text-right">
-                      <p className="font-semibold">${order.final_amount.toFixed(2)}</p>
+                      <p className="font-semibold">{formatCurrency(order.final_amount)}</p>
                       <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                         order.status === 'delivered' ? 'bg-green-100 text-green-800' :
                         order.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
@@ -277,7 +278,7 @@ const RestaurantDashboard = () => {
                     <ul className="list-disc list-inside text-sm text-gray-600">
                       {order.items && order.items.map(item => (
                         <li key={item.id}>
-                          {item.quantity}x {item.menu_item.name} - ${item.total_price.toFixed(2)}
+                          {item.quantity}x {item.menu_item.name} - {formatCurrency(item.total_price)}
                         </li>
                       ))}
                     </ul>

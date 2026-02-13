@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { orderAPI } from '../services/api';
+import { formatCurrency } from '../utils/currency';
 
 const OrderHistory = () => {
   const { user } = useAuth();
@@ -74,7 +75,7 @@ const OrderHistory = () => {
                     </span>
                   </div>
                   <p className="text-gray-600 mb-1">Placed on {new Date(order.created_at).toLocaleDateString()}</p>
-                  <p className="text-gray-600">Total: ${order.final_amount.toFixed(2)}</p>
+                  <p className="text-gray-600">Total: {formatCurrency(order.final_amount)}</p>
                 </div>
                 
                 <div className="mt-4 md:mt-0 flex flex-col items-end">
@@ -114,7 +115,7 @@ const OrderHistory = () => {
                   {order.items && order.items.map(item => (
                     <li key={item.id} className="flex justify-between">
                       <span>{item.quantity}x {item.menu_item.name}</span>
-                      <span>${item.total_price.toFixed(2)}</span>
+                      <span>{formatCurrency(item.total_price)}</span>
                     </li>
                   ))}
                 </ul>

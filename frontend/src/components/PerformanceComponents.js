@@ -3,6 +3,7 @@
  * Automatically updated for the current year.
  */
 import React, { useState, useEffect, useMemo } from 'react';
+import { formatCurrency } from '../utils/currency';
 
 // LazyImage component for optimized image loading
 const LazyImage = ({ src, alt, className, fallback = "No Image" }) => {
@@ -64,7 +65,7 @@ const MemoizedRestaurantCard = React.memo(({ restaurant, onClick }) => {
             <span className="text-gray-500 ml-1">({restaurant.total_reviews} reviews)</span>
           </div>
           {restaurant.delivery_fee > 0 ? (
-            <span className="text-green-600 font-medium">${restaurant.delivery_fee} delivery</span>
+            <span className="text-green-600 font-medium">{formatCurrency(restaurant.delivery_fee)} delivery</span>
           ) : (
             <span className="text-green-600 font-medium">Free delivery</span>
           )}

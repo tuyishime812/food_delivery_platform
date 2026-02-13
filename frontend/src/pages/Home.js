@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { restaurantAPI } from '../services/api';
+import { formatCurrency } from '../utils/currency';
 
 const Home = () => {
   const [featuredRestaurants, setFeaturedRestaurants] = useState([]);
@@ -19,39 +20,75 @@ const Home = () => {
         const mockRestaurants = [
           {
             id: 1,
-            name: 'Pizza Palace',
+            name: 'Mario\'s Authentic Pizza',
             cuisine_type: ['Italian', 'Pizza'],
-            cover_image_url: null,
+            cover_image_url: '/img/pizza.jpg',
             rating: 4.5,
             total_reviews: 120,
-            delivery_fee: 2.99,
-            city: 'New York',
-            state: 'NY',
+            delivery_fee: 2990,
+            city: 'Lilongwe',
+            state: 'Central Region',
             delivery_radius: 5
           },
           {
             id: 2,
-            name: 'Burger Barn',
+            name: 'Big John\'s Burgers',
             cuisine_type: ['American', 'Burgers'],
-            cover_image_url: null,
+            cover_image_url: '/img/burger.jpg',
             rating: 4.2,
             total_reviews: 85,
-            delivery_fee: 1.99,
-            city: 'New York',
-            state: 'NY',
+            delivery_fee: 1990,
+            city: 'Blantyre',
+            state: 'Southern Region',
             delivery_radius: 3
           },
           {
             id: 3,
-            name: 'Sushi Spot',
+            name: 'Sakura Sushi Bar',
             cuisine_type: ['Japanese', 'Sushi'],
-            cover_image_url: null,
+            cover_image_url: '/img/sushi.jpg',
             rating: 4.7,
             total_reviews: 210,
-            delivery_fee: 3.99,
-            city: 'New York',
-            state: 'NY',
+            delivery_fee: 3990,
+            city: 'Zomba',
+            state: 'Southern Region',
             delivery_radius: 4
+          },
+          {
+            id: 4,
+            name: 'La Casa de Tacos',
+            cuisine_type: ['Mexican', 'Tacos'],
+            cover_image_url: '/img/tacos.jpg',
+            rating: 4.3,
+            total_reviews: 95,
+            delivery_fee: 2490,
+            city: 'Lilongwe',
+            state: 'Central Region',
+            delivery_radius: 5
+          },
+          {
+            id: 5,
+            name: 'Nonna\'s Pasta Kitchen',
+            cuisine_type: ['Italian', 'Pasta'],
+            cover_image_url: '/img/pasta.jpg',
+            rating: 4.6,
+            total_reviews: 180,
+            delivery_fee: 3490,
+            city: 'Mzuzu',
+            state: 'Northern Region',
+            delivery_radius: 4
+          },
+          {
+            id: 6,
+            name: 'Green Leaf Salad Co.',
+            cuisine_type: ['Healthy', 'Salads'],
+            cover_image_url: '/img/salad.jpg',
+            rating: 4.4,
+            total_reviews: 145,
+            delivery_fee: 1990,
+            city: 'Karonga',
+            state: 'Northern Region',
+            delivery_radius: 3
           }
         ];
         setFeaturedRestaurants(mockRestaurants);
@@ -150,7 +187,7 @@ const Home = () => {
                   </div>
                   <div className="flex items-center mt-2">
                     <span className="text-green-600 text-xs font-medium">
-                      {restaurant.delivery_fee > 0 ? `$${restaurant.delivery_fee} delivery` : 'Free delivery'}
+                      {restaurant.delivery_fee > 0 ? `${formatCurrency(restaurant.delivery_fee)} delivery` : 'Free delivery'}
                     </span>
                   </div>
                 </div>

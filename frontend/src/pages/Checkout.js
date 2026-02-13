@@ -5,6 +5,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../contexts/CartContext';
+import { formatCurrency } from '../utils/currency';
 
 const Checkout = () => {
   const { cartItems, restaurantId, clearCart } = useCart();
@@ -238,7 +239,7 @@ const Checkout = () => {
               <p className="text-sm text-gray-500">Qty: {item.quantity}</p>
             </div>
             <div className="text-right">
-              <p className="font-medium text-gray-900">${(item.price * item.quantity).toFixed(2)}</p>
+              <p className="font-medium text-gray-900">{formatCurrency(item.price * item.quantity)}</p>
             </div>
           </div>
         ))}
@@ -246,19 +247,19 @@ const Checkout = () => {
         <div className="pt-4 border-t border-gray-200 space-y-2">
           <div className="flex justify-between">
             <span className="text-gray-600">Subtotal</span>
-            <span className="font-medium">${subtotal.toFixed(2)}</span>
+            <span className="font-medium">{formatCurrency(subtotal)}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-gray-600">Tax</span>
-            <span className="font-medium">${tax.toFixed(2)}</span>
+            <span className="font-medium">{formatCurrency(tax)}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-gray-600">Delivery Fee</span>
-            <span className="font-medium">${deliveryFee.toFixed(2)}</span>
+            <span className="font-medium">{formatCurrency(deliveryFee)}</span>
           </div>
           <div className="flex justify-between pt-2 border-t border-gray-200">
             <span className="text-lg font-bold text-gray-900">Total</span>
-            <span className="text-lg font-bold text-orange-500">${total.toFixed(2)}</span>
+            <span className="text-lg font-bold text-orange-500">{formatCurrency(total)}</span>
           </div>
         </div>
       </div>
